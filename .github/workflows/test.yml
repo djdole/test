@@ -1,0 +1,16 @@
+name: Use my action
+on: [push, workflow_dispatch]
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: greet
+        uses: BitwiseThought-net/resume-generator@v1
+        with:
+          name: Kent
+      - env:
+          MESSAGE: ${{ steps.greet.outputs.message }}
+        run: echo "$MESSAGE"
+
